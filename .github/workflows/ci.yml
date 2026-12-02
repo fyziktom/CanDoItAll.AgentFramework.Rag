@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - development
   pull_request:
     branches:
       - main
+      - development
 
 permissions:
   contents: read
@@ -19,7 +21,9 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
+        with:
+          submodules: true
 
       - name: Install pinned .NET SDK
         uses: actions/setup-dotnet@v5

@@ -44,7 +44,7 @@
                            AlignItems="AlignItems.End"
                            Wrap="FlexWrap.Wrap">
                         <FormField Text="Search collections">
-                            <TextBox Immediate="true"
+                            <TextInput Immediate="true"
                                      Placeholder="Name, description, or tag"
                                      @bind-Value="collectionSearch"
                                      data-testid="collection-search" />
@@ -93,17 +93,17 @@
                                         <Button Text="Records"
                                                 Icon="list"
                                                 Size="ButtonSize.Small"
-                                                ButtonStyle="ButtonStyle.Light"
+                                                Tone="ButtonTone.Default"
                                                 Click="@(() => OpenRecords(collection.Name))" />
                                         <Button Text="Edit"
                                                 Icon="edit"
                                                 Size="ButtonSize.Small"
-                                                ButtonStyle="ButtonStyle.Light"
+                                                Tone="ButtonTone.Default"
                                                 Click="@(() => OpenEditCollectionDialog(collection))" />
                                         <Button Text="Delete"
                                                 Icon="delete"
                                                 Size="ButtonSize.Small"
-                                                ButtonStyle="ButtonStyle.Danger"
+                                                Tone="ButtonTone.Danger"
                                                 Variant="Variant.Outlined"
                                                 Click="@(() => DeleteCollection(collection.Name))" />
                                     </Stack>
@@ -135,13 +135,13 @@
 
             <FormRow Split="true">
                 <FormField Text="Collection name">
-                    <TextBox Immediate="true"
+                    <TextInput Immediate="true"
                              Placeholder="finance-policies"
                              @bind-Value="collectionName"
                              data-testid="collection-name" />
                 </FormField>
                 <FormField Text="Vector size">
-                    <TextBox Immediate="true"
+                    <TextInput Immediate="true"
                              Placeholder="64"
                              @bind-Value="collectionVectorSize"
                              data-testid="collection-vector-size" />
@@ -149,14 +149,15 @@
             </FormRow>
 
             <FormField Text="Distance metric">
-                <DropDown TValue="RagDistanceMetric"
-                          Data="@DistanceOptions"
-                          @bind-Value="collectionDistance"
-                          data-testid="collection-distance" />
+                <SelectInput TValue="RagDistanceMetric" @bind-Value="collectionDistance" data-testid="collection-distance">
+                    @foreach (var metric in DistanceOptions) {
+                        <option value="@metric">@metric</option>
+                    }
+                </SelectInput>
             </FormField>
 
             <FormField Text="Description">
-                <TextArea Rows="4"
+                <TextAreaInput Rows="4"
                           Immediate="true"
                           Placeholder="Operational knowledge for retrieval."
                           @bind-Value="collectionDescription"
@@ -181,7 +182,7 @@
                Wrap="FlexWrap.Wrap">
             <Button Text="Cancel"
                     Icon="close"
-                    ButtonStyle="ButtonStyle.Light"
+                    Tone="ButtonTone.Default"
                     Disabled="@isCollectionSaving"
                     Click="CloseCollectionDialogAsync" />
             <Button Text="@CollectionSaveText"

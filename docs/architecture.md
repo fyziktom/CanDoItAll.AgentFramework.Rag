@@ -80,7 +80,7 @@ and duplicate provider identifiers.
 | `QdrantRagMapper` | Removed; collection, point, payload-value, filter, payload-index, and point-id mapping each have an internal top-level owner | Direct tests target all six mapper owners; a public-API test guards their visibility |
 | `RagSandboxStore` | Orchestrates session CRUD and vector caching; models, state, seed data, projections, and similarity calculation are independent top-level owners | Similarity and caching tests use injected seams |
 | `Home.razor` | Removed; Collections, Records, and Similarity Search are routed pages under one `MainLayout` | Route, history, menu, dialog, and workflow browser proof |
-| `app.css` | Contains only the document baseline, tokenized Blazor error styling, and one narrow responsive integration rule | Application surfaces use BaseLib layout and content primitives without inline styles |
+| `app.css` | Contains the Blazor error-boundary styling using shared danger tokens | Application surfaces use BaseLib layout and content primitives without inline styles |
 
 ## UI composition decision
 
@@ -94,10 +94,7 @@ The stable menu id is `rag-sandbox-primary`. Menu selections navigate to the
 routed work areas, and route changes, including browser history, synchronize
 the selected item through `SideMenuService`.
 
-BaseLib 0.1.15 changes the menu into a full-width top shell below 768 pixels.
-One application integration rule changes the containing `Layout` from a row to
-a column at the same breakpoint so `Body` retains the full viewport width. It
-does not restyle the menu or its contents.
+BaseLib owns the viewport layout, menu and body styles.
 
 The first viewport contains one compact `PageHeader` and the active primary
 surface. Collection and record editing remains in controlled BaseLib dialogs.
@@ -131,7 +128,7 @@ paths.
 - Similarity math is testable without constructing `RagSandboxStore`.
 - The sandbox uses BaseLib `SideMenu` instead of the former top-level `Tabs`
   menu and has one active scroll surface.
-- BaseLib is consumed from nuget.org.
+- The sandbox references the reviewed BaseLib submodule.
 - Package archives contain the exact requested version, package README,
   SPDX MIT metadata, corporate icon, source metadata, symbols, and XML
   documentation.

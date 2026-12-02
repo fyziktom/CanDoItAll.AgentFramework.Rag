@@ -52,13 +52,13 @@
                                     data-testid="similarity-open-picker" />
                             <Button Text="Clear"
                                     Icon="close"
-                                    ButtonStyle="ButtonStyle.Light"
+                                    Tone="ButtonTone.Default"
                                     Disabled="@(similarityCollections.Count == 0 || isSimilaritySearching)"
                                     Click="ClearSimilarityCollections" />
                         </Stack>
 
                         <FormField Text="Query">
-                            <TextArea Rows="6"
+                            <TextAreaInput Rows="6"
                                       Immediate="true"
                                       Placeholder="What knowledge should be retrieved?"
                                       @bind-Value="similarityQuery"
@@ -66,7 +66,7 @@
                         </FormField>
 
                         <FormField Text="Limit">
-                            <TextBox Immediate="true"
+                            <TextInput Immediate="true"
                                      @bind-Value="similarityLimit"
                                      data-testid="similarity-limit" />
                         </FormField>
@@ -138,7 +138,7 @@
     <ChildContent>
         <Stack GapScale="LayoutGap.Medium" AlignItems="AlignItems.Stretch">
             <FormField Text="Filter collections">
-                <TextBox Immediate="true"
+                <TextInput Immediate="true"
                          Placeholder="Name, description, or tag"
                          @bind-Value="pickerSearch"
                          data-testid="collection-picker-search" />
@@ -197,7 +197,7 @@
                Wrap="FlexWrap.Wrap">
             <Button Text="Cancel"
                     Icon="close"
-                    ButtonStyle="ButtonStyle.Light"
+                    Tone="ButtonTone.Default"
                     Click="CloseCollectionPickerDialogAsync" />
             <Button Text="Add selected"
                     Icon="add"

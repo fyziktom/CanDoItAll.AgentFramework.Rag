@@ -1,21 +1,9 @@
-html,
-body {
-    min-height: 100%;
-    margin: 0;
-}
-
 .blazor-error-boundary {
-    background: var(--cad-tone-danger-soft-fg, #991b1b);
-    color: var(--cad-color-inverse, white);
+    background: var(--tone-danger-soft-bg);
+    color: var(--tone-danger-soft-fg);
     padding: 1rem;
 }
 
 .blazor-error-boundary::after {
     content: "An error has occurred.";
-}
-
-@media (max-width: 767px) {
-    .rag-sandbox-shell {
-        flex-direction: column;
-    }
 }

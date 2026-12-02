@@ -86,7 +86,7 @@
                         <Button Text="Add record"
                                 Icon="note_add"
                                 Size="ButtonSize.Small"
-                                ButtonStyle="ButtonStyle.Light"
+                                Tone="ButtonTone.Default"
                                 Disabled="@(!HasSelectedCollection)"
                                 Click="OpenNewRecordDialog"
                                 data-testid="record-add-inline" />
@@ -107,7 +107,7 @@
                                    AlignItems="AlignItems.End"
                                    Wrap="FlexWrap.Wrap">
                                 <FormField Text="Search records">
-                                    <TextBox Immediate="true"
+                                    <TextInput Immediate="true"
                                              Placeholder="approval, payment, Qdrant..."
                                              @bind-Value="recordSearch"
                                              data-testid="record-search" />
@@ -119,7 +119,7 @@
                                         data-testid="record-search-button" />
                                 <Button Text="Show all"
                                         Icon="list"
-                                        ButtonStyle="ButtonStyle.Light"
+                                        Tone="ButtonTone.Default"
                                         Disabled="@isRecordSearching"
                                         Click="ShowAllRecords" />
                             </Stack>
@@ -162,12 +162,12 @@
                                                 <Button Text="Edit"
                                                         Icon="edit"
                                                         Size="ButtonSize.Small"
-                                                        ButtonStyle="ButtonStyle.Light"
+                                                        Tone="ButtonTone.Default"
                                                         Click="@(() => OpenEditRecordDialog(record))" />
                                                 <Button Text="Delete"
                                                         Icon="delete"
                                                         Size="ButtonSize.Small"
-                                                        ButtonStyle="ButtonStyle.Danger"
+                                                        Tone="ButtonTone.Danger"
                                                         Variant="Variant.Outlined"
                                                         Click="@(() => DeleteRecord(record.Id))" />
                                             </Stack>
@@ -208,14 +208,14 @@
                 }
 
                 <FormField Text="Record id">
-                    <TextBox Immediate="true"
+                    <TextInput Immediate="true"
                              Placeholder="invoice-approval"
                              @bind-Value="recordId"
                              data-testid="record-id" />
                 </FormField>
 
                 <FormField Text="Knowledge text">
-                    <TextArea Rows="6"
+                    <TextAreaInput Rows="6"
                               Immediate="true"
                               Placeholder="Knowledge content to embed and retrieve."
                               @bind-Value="recordText"
@@ -223,7 +223,7 @@
                 </FormField>
 
                 <FormField Text="Metadata">
-                    <TextBox Immediate="true"
+                    <TextInput Immediate="true"
                              Placeholder="source=policy; owner=team"
                              @bind-Value="recordMetadata"
                              data-testid="record-metadata" />
@@ -249,7 +249,7 @@
                Wrap="FlexWrap.Wrap">
             <Button Text="Cancel"
                     Icon="close"
-                    ButtonStyle="ButtonStyle.Light"
+                    Tone="ButtonTone.Default"
                     Disabled="@isRecordSaving"
                     Click="CloseRecordDialogAsync" />
             <Button Text="@RecordSaveText"

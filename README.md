@@ -23,8 +23,9 @@ This repository owns:
 
 It does not own an embedding-provider SDK, a hosted Qdrant service, or the
 shared CanDoItAll component libraries. Applications supply a production
-`IRagEmbeddingGenerator`; the sandbox consumes released BaseLib packages from
-nuget.org.
+`IRagEmbeddingGenerator`; the sandbox uses the pinned Components submodule.
+
+Initialize the sandbox UI dependency after cloning or pulling with `git submodule update --init`.
 
 ## Packages and projects
 

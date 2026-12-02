@@ -160,11 +160,11 @@ $sandboxProjectPath = Join-Path $repositoryRoot (
     'src\CanDoItAll.AgentFramework.Rag.Sandbox\CanDoItAll.AgentFramework.Rag.Sandbox.csproj'
 )
 [xml]$sandboxProject = Get-Content -Raw -LiteralPath $sandboxProjectPath
-$baseLibReference = @($sandboxProject.SelectNodes('/Project/ItemGroup/PackageReference')) |
-    Where-Object { $_.Include -ceq 'CanDoItAll.Components.BaseLib' } |
-    Select-Object -First 1
-if ($null -eq $baseLibReference -or [string]$baseLibReference.Version -cne '0.1.17') {
-    $failures.Add('Sandbox must consume CanDoItAll.Components.BaseLib 0.1.17 from NuGet.')
+$baseLibReference = $sandboxProject.SelectSingleNode(
+    "/Project/ItemGroup/ProjectReference[@Include='../../vendor/CanDoItAll.Components/src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj']"
+)
+if ($null -eq $baseLibReference) {
+    $failures.Add('Sandbox must reference BaseLib from the pinned Components submodule.')
 }
 
 $driverProjectText = Get-Content -Raw -LiteralPath (
