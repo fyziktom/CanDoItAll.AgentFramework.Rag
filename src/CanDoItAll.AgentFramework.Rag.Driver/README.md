@@ -1,7 +1,7 @@
 # CanDoItAll Agent Framework RAG Driver
 
 `CanDoItAll.AgentFramework.Rag.Driver` is the provider-neutral entry package
-for retrieval-augmented generation. It contains driver contracts, validated
+for retrieval-augmented generation on .NET 10. It contains driver contracts, validated
 collection and request models, provider selection, and embedding abstractions.
 It does not reference a vector-database SDK.
 

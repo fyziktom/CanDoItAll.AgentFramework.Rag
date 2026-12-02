@@ -8,7 +8,7 @@
     <RootNamespace>CanDoItAll.AgentFramework.Rag.Driver</RootNamespace>
     <IsPackable>true</IsPackable>
     <PackageId>CanDoItAll.AgentFramework.Rag.Driver</PackageId>
-    <Description>Provider-neutral RAG driver contracts, models, factory composition, and embedding abstractions for CanDoItAll applications.</Description>
+    <Description>Provider-neutral .NET 10 contracts for indexing and searching vector collections, filtering records, registering embedding generators, and selecting a RAG driver through dependency injection.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>CanDoItAll;RAG;retrieval;vector-database;agents</PackageTags>
   </PropertyGroup>

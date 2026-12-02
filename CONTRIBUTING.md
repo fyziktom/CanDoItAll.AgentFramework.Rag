@@ -11,8 +11,8 @@ pull request.
 ## Development setup
 
 1. Install the .NET SDK pinned by `global.json`.
-2. Restore packages from the repository-owned `NuGet.config`.
-3. Run commands from the repository root.
+2. Run `git submodule update --init` at the repository root to fetch the sandbox UI.
+3. Restore packages from the repository-owned `NuGet.config`.
 
 ## Validation
 

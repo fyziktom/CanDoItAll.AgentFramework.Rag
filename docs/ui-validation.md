@@ -20,9 +20,7 @@ Target: `CanDoItAll.AgentFramework.Rag.Sandbox`
 - The desktop collapsed-menu preference survives reload.
 - Async save and search actions expose BaseLib busy/loading state, and
   collection-scoped test selectors are unique.
-- No former top-level `Tabs` or inline `style` attributes remain. The only
-  sandbox shell class is the stable responsive integration hook described
-  below.
+- Shared Components supply the responsive layout, menu, forms, and page scaffolds.
 
 ## Viewport checks
 
@@ -33,10 +31,9 @@ Target: `CanDoItAll.AgentFramework.Rag.Sandbox`
 | 1440 x 500 | The BaseLib page scaffold is the only active content scroll surface |
 | 766 x 900 | SideMenu becomes the full-width mobile top shell and Body retains full width with no horizontal overflow |
 
-The only structural application rule is the 767-pixel layout-direction bridge
-on `.rag-sandbox-shell` in `wwwroot/app.css`. It follows BaseLib 0.1.15's
-mobile SideMenu breakpoint and changes only the containing shell from row to
-column.
+The measurements above describe the July revision. The current sandbox uses
+the pinned BaseLib layout directly. Responsive breakpoints belong to BaseLib.
+The application stylesheet contains only the Blazor error-boundary rules.
 
 ## Workflow checks
 

@@ -17,6 +17,7 @@ not package outputs.
 Restore through the repository-owned source configuration:
 
 ```powershell
+git submodule update --init
 dotnet restore CanDoItAll.AgentFramework.Rag.slnx --configfile NuGet.config
 ```
 
@@ -27,7 +28,7 @@ process changes during a preview:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.2.0 `
+  -Version 0.1.19 `
   -WhatIf
 ```
 
@@ -38,7 +39,7 @@ Always pass the intended release version explicitly:
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
   -Configuration Release `
-  -Version 0.2.0
+  -Version 0.1.19
 ```
 
 By default, the tool creates a fresh
@@ -65,33 +66,30 @@ accidentally.
 
 ## Publish an approved candidate
 
-Publish the CI artifact associated with the exact reviewed commit or release
-tag. CI starts from a clean checkout and records that commit in package
-metadata; a local dirty-worktree package can legitimately name `HEAD` while
-containing different source and must not be published.
-
-If an explicitly approved local fallback is ever required, first prove that
-`git status --porcelain` produces no output, record `git rev-parse HEAD`,
-confirm the intended release tag points at that commit, and rebuild into a
-fresh isolated directory. Re-run `Test-NuGetPackages.ps1` against the
-candidate before pushing.
-
-After provenance and package contents have been reviewed and a nuget.org API
-key has been provided through the release environment, publish each validated
-`.nupkg` from the isolated candidate directory:
+Normal CI runs validate `0.0.0-ci.<run>` packages. For a stable release, use
+the approved clean checkout and its pinned submodule. Confirm the expected
+commit with `git rev-parse HEAD` and check that `git status --porcelain` is
+empty. Build both packages at the approved version into a fresh directory:
 
 ```powershell
-dotnet nuget push `
-  artifacts/packages/0.2.0_20260729-153045123/CanDoItAll.AgentFramework.Rag.Driver.0.2.0.nupkg `
-  --source https://api.nuget.org/v3/index.json `
-  --api-key $env:NUGET_API_KEY `
-  --skip-duplicate
+$version = '0.1.19'
+$candidate = "artifacts/packages/${version}_$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+./tools/deployment/nugets/Build-NuGets.ps1 -Version $version -OutputDirectory $candidate
+```
 
-dotnet nuget push `
-  artifacts/packages/0.2.0_20260729-153045123/CanDoItAll.AgentFramework.Rag.Qdrant.0.2.0.nupkg `
+After approval, push the validated Driver first so Qdrant's dependency can
+resolve. Run from the same checkout and PowerShell session:
+
+```powershell
+dotnet nuget push "$candidate/CanDoItAll.AgentFramework.Rag.Driver.$version.nupkg" `
   --source https://api.nuget.org/v3/index.json `
-  --api-key $env:NUGET_API_KEY `
-  --skip-duplicate
+  --api-key $env:NUGET_API_KEY
+if ($LASTEXITCODE -ne 0) { throw 'Driver package push failed.' }
+
+dotnet nuget push "$candidate/CanDoItAll.AgentFramework.Rag.Qdrant.$version.nupkg" `
+  --source https://api.nuget.org/v3/index.json `
+  --api-key $env:NUGET_API_KEY
+if ($LASTEXITCODE -ne 0) { throw 'Qdrant package push failed.' }
 ```
 
 Do not put API keys in project files, scripts, command history, or CI logs.

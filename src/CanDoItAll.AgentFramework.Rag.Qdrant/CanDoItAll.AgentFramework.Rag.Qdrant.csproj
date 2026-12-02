@@ -8,7 +8,7 @@
     <RootNamespace>CanDoItAll.AgentFramework.Rag.Qdrant</RootNamespace>
     <IsPackable>true</IsPackable>
     <PackageId>CanDoItAll.AgentFramework.Rag.Qdrant</PackageId>
-    <Description>Qdrant provider implementation for the CanDoItAll provider-neutral RAG driver contracts.</Description>
+    <Description>Qdrant gRPC provider for the CanDoItAll RAG Driver. Create collections, index payload fields, upsert records, run filtered vector searches, and delete by filter from .NET 10 applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>CanDoItAll;RAG;Qdrant;vector-database;agents</PackageTags>
   </PropertyGroup>

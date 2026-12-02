@@ -1,7 +1,7 @@
 # CanDoItAll Agent Framework RAG for Qdrant
 
 `CanDoItAll.AgentFramework.Rag.Qdrant` implements the provider-neutral
-CanDoItAll RAG contracts with the official `Qdrant.Client` SDK. Qdrant SDK
+CanDoItAll RAG contracts for .NET 10 with the official `Qdrant.Client` SDK. Qdrant SDK
 types remain inside this package.
 
 ## Install
@@ -9,6 +9,12 @@ types remain inside this package.
 ```powershell
 dotnet add package CanDoItAll.AgentFramework.Rag.Qdrant
 ```
+
+## Connect to Qdrant
+
+Point the client at the server’s gRPC port (6334 by default). The example uses
+384-dimensional local hashing for demonstration. For an existing collection,
+match its vector size and distance metric to your embedding model.
 
 ## Register
 

@@ -17,7 +17,7 @@ publishing candidate. The final full-solution CodeAnalytics snapshot is
 | Qdrant isolation | Pass | Six internal mapper owners replace the former broad mapper facade and each has direct tests |
 | Testability | Pass | Factory tests use fake providers without a container; sandbox embeddings, similarity calculation, and time are injected |
 | Sandbox responsibilities | Pass | Models, projections, seed data, state, and similarity calculation are separate from CRUD orchestration |
-| UI composition | Pass | Three routed pages use the NuGet BaseLib `SideMenu`, layout, data, dialog, list-detail, badge, and selection primitives |
+| UI composition | Pass | Three routed pages use BaseLib `SideMenu`, layout, data, dialog, list-detail, badge, and selection primitives |
 | Package boundary | Pass | Only Driver and Qdrant are packable; package READMEs live beside their project files |
 
 ## Analyzer interpretation

@@ -110,9 +110,8 @@ Only these projects produce packages:
 
 Each package owns a README beside its project file. Repository-wide build
 targets declare the SPDX MIT license expression and embed the approved package icon. The sample,
-sandbox, and test projects are non-packable. Cross-repository UI dependencies
-come from nuget.org; shipping project files never reference sibling source
-paths.
+sandbox, and test projects are non-packable. The sandbox references BaseLib from the Components revision pinned in
+`vendor/CanDoItAll.Components`. The shipping packages have no UI dependency.
 
 ## Architecture acceptance criteria
 
