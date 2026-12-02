@@ -28,7 +28,7 @@ process changes during a preview:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.1.19 `
+  -Version 0.3.0 `
   -WhatIf
 ```
 
@@ -39,7 +39,7 @@ Always pass the intended release version explicitly:
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
   -Configuration Release `
-  -Version 0.1.19
+  -Version 0.3.0
 ```
 
 By default, the tool creates a fresh
@@ -72,7 +72,7 @@ commit with `git rev-parse HEAD` and check that `git status --porcelain` is
 empty. Build both packages at the approved version into a fresh directory:
 
 ```powershell
-$version = '0.1.19'
+$version = '0.3.0'
 $candidate = "artifacts/packages/${version}_$(Get-Date -Format yyyyMMdd-HHmmssfff)"
 ./tools/deployment/nugets/Build-NuGets.ps1 -Version $version -OutputDirectory $candidate
 ```

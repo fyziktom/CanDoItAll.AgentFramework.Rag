@@ -6,7 +6,7 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
-    <Version>0.1.19</Version>
+    <Version>0.3.0</Version>
     <PackageVersion>$(Version)</PackageVersion>
     <Authors>fyziktom</Authors>
     <PackageOwners>fyziktom</PackageOwners>

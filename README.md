@@ -187,7 +187,7 @@ dotnet test CanDoItAll.AgentFramework.Rag.slnx --configuration Release --no-buil
 
 ## Build packages
 
-`Directory.Build.props` sets the next patch version to `0.1.19` for both Driver
+`Directory.Build.props` sets the release version to `0.3.0` for both Driver
 and Qdrant. The two packages retain their .NET 10 API. CI packs separate
 `0.0.0-ci.<run>` versions for validation.
 
@@ -195,7 +195,7 @@ Preview the exact package operation:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.1.19 `
+  -Version 0.3.0 `
   -WhatIf
 ```
 
@@ -203,7 +203,7 @@ Build, test, pack, and validate the two intended packages:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.1.19
+  -Version 0.3.0
 ```
 
 The default output is `artifacts/packages/<version>_<timestamp>`. The script
