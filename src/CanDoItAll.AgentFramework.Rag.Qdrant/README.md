@@ -1,7 +1,7 @@
 # CanDoItAll Agent Framework RAG for Qdrant
 
 `CanDoItAll.AgentFramework.Rag.Qdrant` implements the provider-neutral
-CanDoItAll RAG contracts for .NET 10 with the official `Qdrant.Client` SDK. Qdrant SDK
+CanDoItAll RAG contracts for .NET 11 with the official `Qdrant.Client` SDK. Qdrant SDK
 types remain inside this package.
 
 ## Install

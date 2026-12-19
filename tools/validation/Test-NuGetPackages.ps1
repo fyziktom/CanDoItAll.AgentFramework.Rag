@@ -230,13 +230,13 @@ foreach ($expectedPackage in $expectedPackages) {
             }
         }
 
-        $xmlDocumentationName = "lib/net10.0/$($expectedPackage.Id).xml"
+        $xmlDocumentationName = "lib/net11.0/$($expectedPackage.Id).xml"
         if ($null -eq (Get-EntryBytes -Archive $archive -EntryName $xmlDocumentationName)) {
             $failures.Add("$($expectedPackage.Id) does not contain XML documentation.")
         }
-        $assemblyName = "lib/net10.0/$($expectedPackage.Id).dll"
+        $assemblyName = "lib/net11.0/$($expectedPackage.Id).dll"
         if ($null -eq (Get-EntryBytes -Archive $archive -EntryName $assemblyName)) {
-            $failures.Add("$($expectedPackage.Id) does not contain its net10.0 assembly.")
+            $failures.Add("$($expectedPackage.Id) does not contain its net11.0 assembly.")
         }
 
         $nuspecEntry = $archive.Entries |

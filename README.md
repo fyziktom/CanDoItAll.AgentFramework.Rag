@@ -5,7 +5,7 @@
 [![RAG Qdrant downloads](https://img.shields.io/nuget/dt/CanDoItAll.AgentFramework.Rag.Qdrant.svg?logo=nuget&label=RAG%20Qdrant%20downloads)](https://www.nuget.org/packages/CanDoItAll.AgentFramework.Rag.Qdrant)
 [![RAG Driver version](https://img.shields.io/nuget/v/CanDoItAll.AgentFramework.Rag.Driver.svg?logo=nuget&label=RAG%20Driver)](https://www.nuget.org/packages/CanDoItAll.AgentFramework.Rag.Driver)
 [![RAG Driver downloads](https://img.shields.io/nuget/dt/CanDoItAll.AgentFramework.Rag.Driver.svg?logo=nuget&label=RAG%20Driver%20downloads)](https://www.nuget.org/packages/CanDoItAll.AgentFramework.Rag.Driver)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Provider-neutral retrieval-augmented generation contracts and a Qdrant
@@ -187,15 +187,15 @@ dotnet test CanDoItAll.AgentFramework.Rag.slnx --configuration Release --no-buil
 
 ## Build packages
 
-`Directory.Build.props` sets the release version to `0.3.0` for both Driver
-and Qdrant. The two packages retain their .NET 10 API. CI packs separate
+`Directory.Build.props` sets the release version to `0.5.0` for both Driver
+and Qdrant. Both packages now require .NET 11. CI packs separate
 `0.0.0-ci.<run>` versions for validation.
 
 Preview the exact package operation:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.3.0 `
+  -Version 0.5.0 `
   -WhatIf
 ```
 
@@ -203,7 +203,7 @@ Build, test, pack, and validate the two intended packages:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.3.0
+  -Version 0.5.0
 ```
 
 The default output is `artifacts/packages/<version>_<timestamp>`. The script
