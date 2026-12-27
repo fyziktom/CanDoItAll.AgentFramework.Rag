@@ -187,15 +187,16 @@ dotnet test CanDoItAll.AgentFramework.Rag.slnx --configuration Release --no-buil
 
 ## Build packages
 
-`Directory.Build.props` sets the release version to `0.5.0` for both Driver
-and Qdrant. Both packages now require .NET 11. CI packs separate
+`Directory.Build.props` sets the release version to `0.5.1` for both Driver
+and Qdrant. The Qdrant provider now uses `Qdrant.Client` 1.21.0. The Driver
+contracts are unchanged. Both packages require .NET 11. CI packs separate
 `0.0.0-ci.<run>` versions for validation.
 
 Preview the exact package operation:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.5.0 `
+  -Version 0.5.1 `
   -WhatIf
 ```
 
@@ -203,7 +204,7 @@ Build, test, pack, and validate the two intended packages:
 
 ```powershell
 ./tools/deployment/nugets/Build-NuGets.ps1 `
-  -Version 0.5.0
+  -Version 0.5.1
 ```
 
 The default output is `artifacts/packages/<version>_<timestamp>`. The script

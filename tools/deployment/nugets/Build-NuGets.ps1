@@ -25,10 +25,10 @@ Treats an explicitly supplied OutputDirectory as a root and creates a
 versioned, timestamped child below it.
 
 .EXAMPLE
-./tools/deployment/nugets/Build-NuGets.ps1 -Version 0.2.0
+./tools/deployment/nugets/Build-NuGets.ps1 -Configuration Release
 
 .EXAMPLE
-./tools/deployment/nugets/Build-NuGets.ps1 -Version 0.2.0-preview.1 -WhatIf
+./tools/deployment/nugets/Build-NuGets.ps1 -Version 0.0.0-local -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
 param(
